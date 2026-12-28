@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musk Cafe | An Ottoman Dining Experience</title>
+<meta name="description" content="Experience authentic Turkish cuisine, traditional Turkish coffee, kebabs and Ottoman-inspired hospitality at Musk Cafe.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --maroon: #4b101f;
+  --wine: #681b31;
+  --burgundy: #811f3c;
+  --gold: #cba35b;
+  --gold-light: #e8ca8e;
+  --cream: #f5ecdc;
+  --dark: #211016;
+  --muted: #b9a49b;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--maroon);
+  color:var(--cream);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+
+a { color:inherit; text-decoration:none; }
+button { font:inherit; cursor:pointer; }
+
+.gold { color:var(--gold); }
+
+.ornament {
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(203,163,91,.28);
+  pointer-events:none;
+}
+
+.ornament:before, .ornament:after {
+  content:"✧";
+  position:absolute;
+  color:var(--gold);
+  font-size:20px;
+}
+.ornament:before { top:-12px; left:50%; transform:translateX(-50%); }
+.ornament:after { bottom:-12px; left:50%; transform:translateX(-50%); }
+
+.topbar {
+  text-align:center;
+  padding:9px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--gold-light);
+  background:#260a13;
+  border-bottom:1px solid rgba(203,163,91,.18);
+}
+
+header {
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  position:absolute;
+  width:100%;
+  z-index:20;
+  border-bottom:1px solid rgba(255,255,255,.13);
+}
+
+.logo {
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--gold-light);
+}
+
+.logo small {
+  display:block;
+  text-align:center;
+  font-family:var(--sans);
+  font-size:8px;
+  letter-spacing:5px;
+  margin-top:-5px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:34px;
+}
+
+.nav-links a {
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.gold-btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#2b1117;
+  padding:15px 25px;
+  border:1px solid var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.35s;
+}
+
+.gold-btn:hover {
+  background:transparent;
+  color:var(--gold-light);
+  transform:translateY(-3px);
+}
+
+.outline-btn {
+  display:inline-block;
+  border:1px solid var(--gold);
+  padding:14px 25px;
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.outline-btn:hover { background:var(--gold); color:var(--dark); }
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:24px;
+  padding:4px 11px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:760px;
+  height:100vh;
+  max-height:950px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:120px 8% 70px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(143,47,62,.5), transparent 48%),
+    linear-gradient(110deg,#350c19 0%,#571426 55%,#2c1019 100%);
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.09;
+  background-image:repeating-linear-gradient(45deg,transparent 0 35px,var(--gold) 36px,transparent 37px 70px);
+  mask-image:linear-gradient(to right,black,transparent);
+}
+
+.hero-content { position:relative; z-index:3; }
+
+.eyebrow {
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:var(--serif);
+  font-size:clamp(60px,7.5vw,108px);
+  line-height:.91;
+  font-weight:500;
+  margin-bottom:28px;
+}
+
+.hero h1 span {
+  display:block;
+  color:var(--gold);
+  font-style:italic;
+}
+
+.hero-description {
+  max-width:440px;
+  color:#d9c5b9;
+  line-height:1.9;
+  font-size:14px;
+  margin-bottom:35px;
+}
+
+.hero-actions { display:flex; flex-wrap:wrap; gap:15px; }
+
+.hero-visual {
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  perspective:1000px;
+}
+
+.hero-image-wrap {
+  width:min(440px,90%);
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+  border:8px solid rgba(203,163,91,.75);
+  box-shadow:0 0 0 15px rgba(203,163,91,.08),0 30px 90px #16070c;
+  animation:floatPlate 6s ease-in-out infinite;
+  transform-style:preserve-3d;
+  position:relative;
+  z-index:2;
+}
+
+.hero-image-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+@keyframes floatPlate {
+  0%,100% { transform:translateY(0) rotateY(-9deg) rotateX(4deg); }
+  50% { transform:translateY(-18px) rotateY(9deg) rotateX(-3deg); }
+}
+
+.hero-ring {
+  position:absolute;
+  width:min(520px,100%);
+  aspect-ratio:1;
+  border:1px dashed rgba(232,202,142,.5);
+  border-radius:50%;
+  animation:spin 35s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.lantern {
+  position:absolute;
+  z-index:4;
+  font-size:48px;
+  filter:drop-shadow(0 0 20px rgba(255,184,78,.65));
+  animation:swing 4s ease-in-out infinite;
+}
+.lantern.one { top:7%; left:8%; }
+.lantern.two { bottom:9%; right:4%; font-size:36px; animation-delay:1s; }
+@keyframes swing {
+  0%,100% { transform:rotate(-9deg) translateY(0); }
+  50% { transform:rotate(9deg) translateY(12px); }
+}
+
+.hero-bottom {
+  position:absolute;
+  bottom:26px;
+  left:8%;
+  right:8%;
+  display:flex;
+  justify-content:space-between;
+  color:var(--gold-light);
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+/* COMMON SECTION */
+
+section { padding:110px 8%; }
+
+.section-heading { text-align:center; margin-bottom:55px; }
+
+.section-heading .eyebrow { margin-bottom:13px; }
+
+.section-heading h2 {
+  font-family:var(--serif);
+  font-size:clamp(42px,5vw,65px);
+  font-weight:500;
+  line-height:1.05;
+}
+
+.section-heading p {
+  color:var(--muted);
+  max-width:530px;
+  margin:17px auto 0;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.divider {
+  width:75px;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
+  position:relative;
+}
+.divider:after {
+  content:"✧";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--maroon);
+  padding:0 9px;
+  color:var(--gold);
+}
+
+/* STORY */
+
+.story {
+  background:var(--cream);
+  color:var(--maroon);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:75px;
+}
+
+.story-image {
+  position:relative;
+  padding:15px;
+  border:1px solid var(--gold);
+}
+.story-image img {
+  width:100%;
+  height:490px;
+  object-fit:cover;
+  display:block;
+}
+.story-image:after {
+  content:"MUSK CAFE";
+  position:absolute;
+  bottom:30px;
+  right:-35px;
+  background:var(--gold);
+  padding:14px 24px;
+  letter-spacing:4px;
+  font-size:11px;
+  color:var(--dark);
+}
+
+.story-text .eyebrow { color:#946c32; }
+.story-text h2 {
+  font-family:var(--serif);
+  font-size:clamp(43px,5vw,65px);
+  line-height:1;
+  font-weight:500;
+  margin-bottom:25px;
+}
+.story-text p {
+  font-size:13px;
+  color:#765e58;
+  line-height:2;
+  margin-bottom:17px;
+}
+.story-text .outline-btn {
+  color:var(--maroon);
+  border-color:var(--maroon);
+  margin-top:15px;
+}
+.story-text .outline-btn:hover { background:var(--maroon); color:var(--cream); }
+
+/* MENU */
+
+.menu-section {
+  background:
+    radial-gradient(circle at 50% 50%,rgba(132,34,55,.4),transparent 65%),
+    var(--maroon);
+}
+
+.filters {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:40px;
+}
+.filter-btn {
+  background:transparent;
+  border:1px solid rgba(203,163,91,.4);
+  color:var(--cream);
+  padding:11px 20px;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.filter-btn.active,.filter-btn:hover {
+  background:var(--gold);
+  color:var(--dark);
+  border-color:var(--gold);
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.food-card {
+  background:#37101d;
+  border:1px solid rgba(203,163,91,.2);
+  transition:.4s;
+  overflow:hidden;
+}
+.food-card:hover {
+  transform:translateY(-10px);
+  border-color:var(--gold);
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+.food-image {
+  height:220px;
+  overflow:hidden;
+  position:relative;
+}
+.food-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s;
+}
+.food-card:hover .food-image img { transform:scale(1.09); }
+
+.food-info { padding:23px; }
+.food-category {
+  font-size:9px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.food-info h3 {
+  font-family:var(--serif);
+  font-size:27px;
+  margin:9px 0;
+  font-weight:600;
+}
+.food-info p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  min-height:40px;
+}
+.food-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:20px;
+  border-top:1px solid rgba(203,163,91,.2);
+  padding-top:15px;
+}
+.price { color:var(--gold-light); font-family:var(--serif); font-size:24px; }
+.add-btn {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:9px 13px;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.add-btn:hover { background:var(--gold); color:var(--dark); }
+.hidden-card { display:none; }
+
+/* SPECIAL */
+
+.special {
+  background:#281018;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.special:before {
+  content:"✧";
+  position:absolute;
+  font-size:350px;
+  color:rgba(203,163,91,.045);
+  top:-70px;
+  left:-40px;
+}
+.special-inner {
+  position:relative;
+  max-width:780px;
+  margin:auto;
+}
+.special h2 {
+  font-family:var(--serif);
+  font-size:clamp(48px,7vw,85px);
+  line-height:.98;
+  font-weight:500;
+}
+.special h2 span { color:var(--gold); font-style:italic; }
+.special p {
+  color:var(--muted);
+  max-width:560px;
+  margin:25px auto 30px;
+  line-height:2;
+  font-size:13px;
+}
+.special-image {
+  max-width:720px;
+  height:320px;
+  margin:40px auto 0;
+  overflow:hidden;
+  border:1px solid var(--gold);
+  transform:perspective(800px) rotateX(2deg);
+  box-shadow:0 25px 50px rgba(0,0,0,.4);
+}
+.special-image img { width:100%; height:100%; object-fit:cover; }
+
+/* EXPERIENCE */
+
+.experience { background:#f0e4d2; color:var(--maroon); }
+.experience-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.experience-card { text-align:center; padding:25px 15px; }
+.experience-icon { font-size:42px; margin-bottom:17px; }
+.experience-card h3 {
+  font-family:var(--serif);
+  font-size:29px;
+  margin-bottom:10px;
+}
+.experience-card p {
+  color:#7d655e;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* GALLERY */
+
+.gallery { background:#30101b; }
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:190px;
+  gap:13px;
+}
+.gallery-grid img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+  filter:brightness(.83);
+}
+.gallery-grid img:hover {
+  transform:scale(1.03);
+  filter:brightness(1);
+}
+.gallery-grid .wide { grid-column:span 2; }
+
+/* RESERVATION */
+
+.reservation {
+  background:
+    linear-gradient(rgba(54,11,25,.92),rgba(54,11,25,.95)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500') center/cover;
+  text-align:center;
+}
+.reservation-box {
+  max-width:800px;
+  margin:auto;
+  border:1px solid rgba(203,163,91,.5);
+  padding:55px;
+  background:rgba(39,9,18,.65);
+}
+.reservation h2 {
+  font-family:var(--serif);
+  font-size:58px;
+  font-weight:500;
+}
+.reservation p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin:15px 0 30px;
+}
+.reservation-form {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.reservation-form input,.reservation-form select {
+  width:100%;
+  padding:15px;
+  background:#35101c;
+  border:1px solid rgba(203,163,91,.4);
+  color:var(--cream);
+  outline:none;
+  font:12px var(--sans);
+}
+.reservation-form input:focus,.reservation-form select:focus {
+  border-color:var(--gold);
+}
+.reservation-form .full { grid-column:span 2; }
+.reservation-form button { grid-column:span 2; }
+
+/* FOOTER */
+
+footer {
+  background:#1d0b11;
+  padding:65px 8% 25px;
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:45px;
+  padding-bottom:45px;
+}
+.footer-about p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  max-width:300px;
+  margin-top:18px;
+}
+.footer-column h3 {
+  font-family:var(--serif);
+  font-size:25px;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+.footer-column p,.footer-column a {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:13px;
+}
+.footer-column a:hover { color:var(--gold); }
+.footer-bottom {
+  border-top:1px solid rgba(203,163,91,.2);
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  color:#947b76;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:950px) {
+  header { padding:0 5%; }
+  .nav-links { gap:17px; }
+  .nav-links a { font-size:9px; }
+  .hero { padding-left:6%; padding-right:6%; }
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .story { gap:35px; }
+}
+
+@media(max-width:700px) {
+  header { height:75px; }
+  .menu-toggle { display:block; }
+  .nav-links {
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    display:none;
+    flex-direction:column;
+    gap:0;
+    background:#2b0c16;
+    padding:15px 0;
+    border-bottom:1px solid var(--gold);
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:14px; width:100%; text-align:center; font-size:11px; }
+  .nav-links .gold-btn { margin:10px; }
+  .hero {
+    height:auto;
+    min-height:950px;
+    max-height:none;
+    grid-template-columns:1fr;
+    padding:150px 7% 90px;
+    text-align:center;
+  }
+  .hero h1 { font-size:67px; }
+  .hero-description { margin-left:auto; margin-right:auto; }
+  .hero-actions { justify-content:center; }
+  .hero-visual { min-height:370px; }
+  .hero-image-wrap { width:310px; }
+  .hero-ring { width:350px; }
+  .hero-bottom { font-size:7px; letter-spacing:1px; }
+  section { padding:75px 6%; }
+  .story { grid-template-columns:1fr; }
+  .story-image img { height:350px; }
+  .story-text { padding-top:20px; }
+  .menu-grid { grid-template-columns:1fr; }
+  .food-image { height:240px; }
+  .experience-grid { grid-template-columns:1fr; gap:10px; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:145px; }
+  .reservation-box { padding:30px 18px; }
+  .reservation h2 { font-size:45px; }
+  .reservation-form { grid-template-columns:1fr; }
+  .reservation-form .full,.reservation-form button { grid-column:span 1; }
+  .footer-grid { grid-template-columns:1fr; gap:30px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">ISTANBUL'S CULINARY HERITAGE · SERVED WITH LOVE</div>
+
+<header>
+  <a class="logo" href="#home">MUSK<small>CAFE · ISTANBUL SOUL</small></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#experience">Experience</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation" class="gold-btn">Reserve a Table</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">✧ A Taste of Ottoman Heritage ✧</div>
+    <h1>Welcome to <span>Musk Cafe</span></h1>
+    <p class="hero-description">
+      Where the enchanting flavours of Turkey meet timeless Ottoman elegance.
+      Discover authentic Turkish delicacies, aromatic coffee and unforgettable hospitality.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="gold-btn">Explore Our Menu</a>
+      <a href="#story" class="outline-btn">Discover Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-ring"></div>
+    <div class="lantern one">🏮</div>
+    <div class="lantern two">🏮</div>
+    <div class="hero-image-wrap">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Turkish dining experience">
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>Authentic Turkish Cuisine</span>
+    <span>✧ Est. With Tradition ✧</span>
+    <span>Ottoman Inspired Hospitality</span>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-image reveal">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000" alt="Elegant restaurant dining">
+  </div>
+  <div class="story-text reveal">
+    <div class="eyebrow">Our Heritage</div>
+    <h2>A Journey Through <span class="gold">Turkish Tradition</span></h2>
+    <div class="divider" style="margin-left:0"></div>
+    <p>
+      Inspired by the rich culinary traditions of Istanbul, Musk Cafe brings
+      the warmth and charm of Turkish hospitality to your table.
+    </p>
+    <p>
+      From freshly prepared kebabs to delicate baklava and traditional
+      Turkish coffee, every dish celebrates the artistry of Turkish cuisine.
+    </p>
+    <p>
+      Step inside, slow down and enjoy a dining experience inspired by
+      centuries of culture, flavour and togetherness.
+    </p>
+    <a href="#menu" class="outline-btn">Discover Our Menu</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-heading reveal">
+    <div class="eyebrow">A Culinary Celebration</div>
+    <h2>Our Turkish <span class="gold">Menu</span></h2>
+    <div class="divider"></div>
+    <p>Explore the authentic tastes of Turkey, lovingly prepared with fresh ingredients and traditional inspiration.</p>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All Dishes</button>
+    <button class="filter-btn" data-filter="mains">Main Course</button>
+    <button class="filter-btn" data-filter="bakery">Bakery</button>
+    <button class="filter-btn" data-filter="desserts">Desserts</button>
+    <button class="filter-btn" data-filter="drinks">Drinks</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <article class="food-card reveal" data-category="mains">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Adana kebab">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Turkish Main Course</span>
+        <h3>Adana Kebab</h3>
+        <p>Spiced minced meat kebab, grilled traditionally and served with fresh accompaniments.</p>
+        <div class="food-bottom">
+          <span class="price">₹549</span>
+          <button class="add-btn" data-name="Adana Kebab">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="mains">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=700" alt="Turkish grilled meat">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Turkish Main Course</span>
+        <h3>Iskender Kebab</h3>
+        <p>Doner-style meat served over bread with tomato sauce and creamy yoghurt.</p>
+        <div class="food-bottom">
+          <span class="price">₹599</span>
+          <button class="add-btn" data-name="Iskender Kebab">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="bakery">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700" alt="Turkish pide">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Traditional Bakery</span>
+        <h3>Turkish Pide</h3>
+        <p>Boat-shaped Turkish flatbread with delicious toppings and fresh herbs.</p>
+        <div class="food-bottom">
+          <span class="price">₹349</span>
+          <button class="add-btn" data-name="Turkish Pide">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="bakery">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=700" alt="Lahmacun">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Traditional Bakery</span>
+        <h3>Lahmacun</h3>
+        <p>Thin, crispy Turkish flatbread topped with a savoury spiced mixture.</p>
+        <div class="food-bottom">
+          <span class="price">₹299</span>
+          <button class="add-btn" data-name="Lahmacun">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="desserts">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=700" alt="Turkish baklava">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Turkish Dessert</span>
+        <h3>Classic Baklava</h3>
+        <p>Layers of flaky pastry, chopped nuts and delicate sweet syrup.</p>
+        <div class="food-bottom">
+          <span class="price">₹249</span>
+          <button class="add-btn" data-name="Classic Baklava">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="desserts">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Turkish dessert">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Turkish Dessert</span>
+        <h3>Künefe</h3>
+        <p>Warm, golden shredded pastry with soft cheese and sweet syrup.</p>
+        <div class="food-bottom">
+          <span class="price">₹299</span>
+          <button class="add-btn" data-name="Künefe">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="drinks">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Turkish coffee">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Traditional Beverage</span>
+        <h3>Turkish Coffee</h3>
+        <p>Rich, finely ground coffee brewed slowly in the traditional Turkish style.</p>
+        <div class="food-bottom">
+          <span class="price">₹199</span>
+          <button class="add-btn" data-name="Turkish Coffee">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="drinks">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700" alt="Turkish tea">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Traditional Beverage</span>
+        <h3>Turkish Tea</h3>
+        <p>Traditional black tea, served in the iconic tulip-shaped glass.</p>
+        <div class="food-bottom">
+          <span class="price">₹129</span>
+          <button class="add-btn" data-name="Turkish Tea">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="food-card reveal" data-category="drinks">
+      <div class="food-image">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Ayran drink">
+      </div>
+      <div class="food-info">
+        <span class="food-category">Traditional Beverage</span>
+        <h3>Turkish Ayran</h3>
+        <p>A refreshing traditional yoghurt drink with a light savoury taste.</p>
+        <div class="food-bottom">
+          <span class="price">₹149</span>
+          <button class="add-btn" data-name="Turkish Ayran">ADD +</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SPECIAL -->
+<section class="special">
+  <div class="special-inner reveal">
+    <div class="eyebrow">The Art of Turkish Coffee</div>
+    <h2>Every Cup Tells <span>A Story</span></h2>
+    <div class="divider"></div>
+    <p>
+      Experience the ritual of traditional Turkish coffee.
+      Slowly brewed, beautifully served and best enjoyed with a little Turkish delight.
+    </p>
+    <a href="#reservation" class="gold-btn">Experience Musk Cafe</a>
+    <div class="special-image">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200" alt="Coffee experience">
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-heading reveal">
+    <div class="eyebrow">The Musk Cafe Experience</div>
+    <h2>A Little Taste of <span class="gold">Turkey</span></h2>
+    <div class="divider"></div>
+    <p>More than food. A celebration of culture, hospitality and memorable moments.</p>
+  </div>
+
+  <div class="experience-grid">
+    <div class="experience-card reveal">
+      <div class="experience-icon">🏛️</div>
+      <h3>Ottoman Ambience</h3>
+      <p>Elegant interiors inspired by traditional Turkish architecture, intricate patterns and warm lantern light.</p>
+    </div>
+    <div class="experience-card reveal">
+      <div class="experience-icon">🍽️</div>
+      <h3>Authentic Flavours</h3>
+      <p>Discover Turkish-inspired dishes, carefully prepared with fresh ingredients and rich flavours.</p>
+    </div>
+    <div class="experience-card reveal">
+      <div class="experience-icon">☕</div>
+      <h3>Turkish Hospitality</h3>
+      <p>Relax, connect and enjoy the warmth of traditional Turkish cafe culture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Moments at Musk</div>
+    <h2>Our <span class="gold">Gallery</span></h2>
+    <div class="divider"></div>
+    <p>A glimpse of the flavours, atmosphere and beautiful details that make every visit special.</p>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <img class="wide" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900" alt="Restaurant interior">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Food">
+    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Coffee">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700" alt="Cafe">
+    <img class="wide" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900" alt="Grilled food">
+    <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=700" alt="Dessert">
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="reservation-box reveal">
+    <div class="eyebrow">Your Table Awaits</div>
+    <h2>Reserve Your <span class="gold">Experience</span></h2>
+    <p>Make your next gathering special with the warmth and flavours of Musk Cafe.</p>
+
+    <form class="reservation-form" id="reservationForm">
+      <input type="text" id="guestName" placeholder="Your Name" required>
+      <input type="tel" id="guestPhone" placeholder="Phone Number" required>
+      <input type="date" id="bookingDate" required>
+      <select id="bookingTime" required>
+        <option value="">Select Time</option>
+        <option>12:00 PM</option>
+        <option>1:00 PM</option>
+        <option>2:00 PM</option>
+        <option>4:00 PM</option>
+        <option>6:00 PM</option>
+        <option>7:00 PM</option>
+        <option>8:00 PM</option>
+        <option>9:00 PM</option>
+      </select>
+      <select id="guestCount" class="full" required>
+        <option value="">Number of Guests</option>
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+        <option>5 Guests</option>
+        <option>6+ Guests</option>
+      </select>
+      <button type="submit" class="gold-btn">Request Reservation ✧</button>
+    </form>
+    <p id="bookingMessage" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a class="logo" href="#home">MUSK<small>CAFE · ISTANBUL SOUL</small></a>
+      <p>
+        A celebration of Turkish cuisine, timeless Ottoman heritage and
+        warm hospitality. Come for the flavours, stay for the experience.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reservation">Reservations</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Visit Us</h3>
+      <p>📍 Add your cafe address here</p>
+      <p>☎ Add your phone number here</p>
+      <p>✉ hello@muskcafe.com</p>
+      <p>Opening Hours: 12 PM – 10 PM</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 MUSK CAFE. ALL RIGHTS RESERVED.</span>
+    <span>CRAFTED WITH ♥ AND TURKISH HOSPITALITY</span>
+  </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuToggle.textContent = navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+  });
+});
+
+// MENU FILTERS
+const filterButtons = document.querySelectorAll('.filter-btn');
+const foodCards = document.querySelectorAll('.food-card');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    const category = button.dataset.filter;
+
+    foodCards.forEach(card => {
+      const show = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('hidden-card', !show);
+    });
+  });
+});
+
+// ADD TO ORDER DEMO
+document.querySelectorAll('.add-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const dish = button.dataset.name;
+    const original = button.textContent;
+    button.textContent = 'ADDED ✓';
+    button.style.background = '#cba35b';
+    button.style.color = '#211016';
+
+    setTimeout(() => {
+      button.textContent = original;
+      button.style.background = '';
+      button.style.color = '';
+    }, 1500);
+
+    alert(dish + ' added to your selection! Please contact the cafe to place your order.');
+  });
+});
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
+});
+
+// SET MINIMUM RESERVATION DATE
+const bookingDate = document.getElementById('bookingDate');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split('T')[0];
+bookingDate.min = localToday;
+
+// RESERVATION DEMO FORM
+document.getElementById('reservationForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const name = document.getElementById('guestName').value.trim();
+  const phone = document.getElementById('guestPhone').value.trim();
+  const date = bookingDate.value;
+  const time = document.getElementById('bookingTime').value;
+  const guests = document.getElementById('guestCount').value;
+
+  if (!name || !phone || !date || !time || !guests) return;
+
+  document.getElementById('bookingMessage').textContent =
+    `Thank you, ${name}! Your reservation request for ${guests} on ${date} at ${time} has been recorded in this demo. Please contact the cafe to confirm.`;
+
+  event.target.reset();
+  bookingDate.min = localToday;
+});
+</script>
+
+</body>
+</html>
